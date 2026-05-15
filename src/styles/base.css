@@ -1,0 +1,94 @@
+@import url('https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap');
+
+:root {
+  --bg:             #f4f6fb;
+  --bg-soft:        #eef1f8;
+  --surface:        #ffffff;
+  --surface-strong: #ffffff;
+  --surface-raised: rgba(255, 255, 255, 0.92);
+
+  --line:           rgba(13, 30, 80, 0.08);
+  --line-strong:    rgba(13, 30, 80, 0.16);
+
+  --text:           #0d1e50;
+  --text-soft:      #3a4a72;
+  --muted:          #6b7a9e;
+
+  --brand:          #0a3e96;
+  --brand-strong:   #082d6e;
+  --brand-light:    #1a54c4;
+  --brand-bg:       #dce8ff;
+  --brand-bg-soft:  #eef3ff;
+
+  --accent:         #f5a623;
+  --accent-strong:  #d4881a;
+  --accent-bg:      #fff3dc;
+
+  --danger:         #d93025;
+  --danger-bg:      rgba(217, 48, 37, 0.10);
+  --success:        #1a7f4b;
+  --success-bg:     rgba(26, 127, 75, 0.10);
+  --warning:        #b45309;
+  --warning-bg:     rgba(180, 83, 9, 0.10);
+
+  --sidebar-bg-top:    #061a4a;
+  --sidebar-bg-bottom: #0a2d6e;
+  --sidebar-text:      rgba(220, 232, 255, 0.90);
+  --sidebar-muted:     rgba(180, 200, 240, 0.55);
+
+  --shadow-xs: 0 1px 2px rgba(13, 30, 80, 0.06);
+  --shadow-sm: 0 2px 8px rgba(13, 30, 80, 0.08), 0 1px 3px rgba(13, 30, 80, 0.05);
+  --shadow:    0 4px 20px rgba(13, 30, 80, 0.10), 0 2px 6px rgba(13, 30, 80, 0.06);
+  --shadow-md: 0 8px 32px rgba(13, 30, 80, 0.13), 0 2px 8px rgba(13, 30, 80, 0.07);
+  --shadow-lg: 0 16px 48px rgba(13, 30, 80, 0.16), 0 4px 12px rgba(13, 30, 80, 0.08);
+
+  --radius-xs:  4px;
+  --radius-sm:  8px;
+  --radius-md:  12px;
+  --radius-lg:  18px;
+  --radius-xl:  24px;
+  --radius-2xl: 32px;
+
+  --font: "Open Sans", system-ui, sans-serif;
+  --font-display: "Open Sans", system-ui, sans-serif;
+  --font-body:    "Open Sans", system-ui, sans-serif;
+  --font-text:    "Open Sans", system-ui, sans-serif;
+
+  --transition:      0.18s ease;
+  --transition-slow: 0.32s ease;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--font);
+  font-weight: 400;
+  font-size: 14.5px;
+  line-height: 1.65;
+  color: var(--text);
+  background: var(--bg);
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font);
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--text);
+  margin: 0 0 0.4em;
+}
+
+h1 { font-size: 2.2rem;  letter-spacing: -0.03em; }
+h2 { font-size: 1.9rem;  letter-spacing: -0.025em; }
+h3 { font-size: 1.2rem;  letter-spacing: -0.01em; }
+h4 { font-size: 1.02rem; }
+
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; border: none; }
+
+a       { color: var(--brand); text-decoration-thickness: 1px; }
+a:hover { color: var(--brand-light); }
+
+img, svg { display: block; max-width: 100%; }

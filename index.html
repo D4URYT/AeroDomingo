@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aerodomingo | PCE-aerolinea</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=20260515c">
+</head>
+<body>
+  <section class="auth-gate" id="auth-gate">
+    <div class="auth-gate-card">
+      <div class="auth-gate-copy">
+        <p class="eyebrow">Aerodomingo</p>
+        <h1>Inicia sesión en PCE-aerolinea</h1>
+        <p>Accede al centro de operaciones, reservas, mantenimiento, seguridad y reportes de la aerolínea.</p>
+        <div class="auth-demo">
+          <button type="button" class="pill demo-credential" data-demo-user="operaciones" data-demo-password="aero123">operaciones / aero123</button>
+          <button type="button" class="pill demo-credential" data-demo-user="reservas" data-demo-password="aero123">reservas / aero123</button>
+          <button type="button" class="pill demo-credential" data-demo-user="seguridad" data-demo-password="aero123">seguridad / aero123</button>
+        </div>
+      </div>
+      <article class="auth-panel">
+        <div class="card-header">
+          <h3>Acceso web</h3>
+          <span class="pill">Login</span>
+        </div>
+        <div class="auth-error hidden" id="auth-error"></div>
+        <form id="auth-gate-form" class="form"></form>
+      </article>
+    </div>
+  </section>
+
+  <div class="shell shell-hidden" id="app-shell">
+    <aside class="sidebar">
+      <div class="sidebar-inner">
+        <div>
+          <p class="eyebrow">Aerodomingo</p>
+          <h1>PCE-aerolinea</h1>
+          <p class="sidebar-copy">Centro operativo integral para vuelos, reservas, clientes, flota, personal y finanzas.</p>
+        </div>
+
+        <nav class="nav">
+          <button class="nav-link active" data-section="dashboard">Resumen</button>
+          <button class="nav-link" data-section="flights">Vuelos</button>
+          <button class="nav-link" data-section="reservations">Reservas</button>
+          <button class="nav-link" data-section="customers">Clientes</button>
+          <button class="nav-link" data-section="fleet">Aeronaves</button>
+          <button class="nav-link" data-section="crew">Personal</button>
+          <button class="nav-link" data-section="security">Seguridad</button>
+          <button class="nav-link" data-section="reports">Reportes</button>
+        </nav>
+
+        <button class="profile-dock" id="profile-dock" type="button">
+          <div class="profile-dock-avatar" id="profile-dock-avatar"></div>
+          <div class="profile-dock-copy">
+            <strong id="profile-dock-name">Usuario</strong>
+            <span id="profile-dock-role">Sin sesión</span>
+          </div>
+        </button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Sistema de gestión</p>
+          <h2 id="section-title">Resumen ejecutivo</h2>
+        </div>
+        <div class="topbar-actions">
+          <button class="session-chip" id="session-chip" type="button"></button>
+          <button class="ghost-btn logout-btn" id="logout-btn" type="button">
+            <span class="btn-icon">⎋</span>
+            <span>Cerrar sesión</span>
+          </button>
+        </div>
+      </header>
+
+      <section class="section active" id="dashboard">
+        <div class="hero-card">
+          <div>
+            <p class="eyebrow">Operación en tiempo real</p>
+            <h3>Control completo de la aerolínea en una sola vista</h3>
+            <p>Monitorea la red de vuelos, coordina tripulaciones, administra reservas, controla mantenimiento y revisa el desempeño financiero del día.</p>
+          </div>
+          <div class="hero-stats" id="hero-stats"></div>
+        </div>
+
+        <div class="grid two">
+          <article class="card">
+            <div class="card-header">
+              <h3>Mapa de vuelos</h3>
+              <span class="pill">En vivo</span>
+            </div>
+            <div id="map" class="map"></div>
+          </article>
+          <article class="card">
+            <div class="card-header">
+              <h3>Alertas operativas</h3>
+              <span class="pill warning">Prioridad</span>
+            </div>
+            <div id="alerts-list" class="stack"></div>
+          </article>
+        </div>
+
+        <div class="grid three" id="dashboard-panels"></div>
+      </section>
+
+      <section class="section" id="flights">
+        <div class="screen-head">
+          <div>
+            <p class="eyebrow">Módulo de vuelos</p>
+            <h3>Programación y gestión</h3>
+          </div>
+          <button class="primary-btn section-create-btn" data-modal="flight">Nuevo vuelo</button>
+        </div>
+        <div class="grid one">
+          <article class="card">
+            <div class="card-header">
+              <h3>Listado de vuelos</h3>
+              <span class="pill">CRUD</span>
+            </div>
+            <div id="flight-list" class="stack"></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" id="reservations">
+        <div class="screen-head">
+          <div>
+            <p class="eyebrow">Módulo de reservas</p>
+            <h3>Boletos, check-in y servicios</h3>
+          </div>
+          <div class="screen-actions">
+            <button class="ghost-btn section-create-btn" data-modal="reservation-service">Agregar extra</button>
+            <button class="primary-btn section-create-btn" data-modal="reservation">Nueva reserva</button>
+          </div>
+        </div>
+        <div class="grid one">
+          <article class="card">
+            <div class="card-header">
+              <h3>Listado de reservas</h3>
+              <span class="pill">CRUD</span>
+            </div>
+            <div id="reservation-list" class="stack"></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" id="customers">
+        <div class="screen-head">
+          <div>
+            <p class="eyebrow">Módulo de clientes</p>
+            <h3>Perfiles, fidelización y reclamaciones</h3>
+          </div>
+          <button class="primary-btn section-create-btn" data-modal="customer">Nuevo cliente</button>
+        </div>
+        <div class="grid one">
+          <article class="card">
+            <div class="card-header">
+              <h3>Listado de clientes</h3>
+              <span class="pill">CRUD</span>
+            </div>
+            <div id="customer-list" class="stack"></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" id="fleet">
+        <div class="screen-head">
+          <div>
+            <p class="eyebrow">Módulo de aeronaves</p>
+            <h3>Mantenimiento y disponibilidad</h3>
+          </div>
+          <button class="primary-btn section-create-btn" data-modal="fleet">Registrar mantenimiento</button>
+        </div>
+        <div class="grid one">
+          <article class="card">
+            <div class="card-header">
+              <h3>Listado de aeronaves</h3>
+              <span class="pill">CRUD</span>
+            </div>
+            <div id="fleet-list" class="stack"></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" id="crew">
+        <div class="screen-head">
+          <div>
+            <p class="eyebrow">Módulo de personal</p>
+            <h3>Asignación, licencias y desempeño</h3>
+          </div>
+          <button class="primary-btn section-create-btn" data-modal="crew">Asignar tripulación</button>
+        </div>
+        <div class="grid one">
+          <article class="card">
+            <div class="card-header">
+              <h3>Listado de tripulación</h3>
+              <span class="pill">CRUD</span>
+            </div>
+            <div id="crew-list" class="stack"></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" id="security">
+        <div class="screen-head">
+          <div>
+            <p class="eyebrow">Módulo de seguridad</p>
+            <h3>Login, roles y trazabilidad</h3>
+          </div>
+          <button class="primary-btn section-create-btn" data-modal="auth">Cambiar sesión</button>
+        </div>
+        <div class="grid two">
+          <article class="card">
+            <div class="card-header">
+              <h3>Sesión actual</h3>
+              <span class="pill">Login</span>
+            </div>
+            <div id="auth-summary" class="stack"></div>
+          </article>
+          <article class="card">
+            <div class="card-header">
+              <h3>Roles y accesos</h3>
+              <span class="pill">Permisos</span>
+            </div>
+            <div id="security-summary" class="stack"></div>
+          </article>
+        </div>
+        <div class="grid one">
+          <article class="card">
+            <div class="card-header">
+              <h3>Transacciones financieras</h3>
+              <span class="pill">Auditoría</span>
+            </div>
+            <div id="transaction-list" class="stack"></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" id="reports">
+        <div class="screen-head">
+          <div>
+            <p class="eyebrow">Módulo de reportes</p>
+            <h3>Indicadores y análisis</h3>
+          </div>
+        </div>
+        <div class="grid two">
+          <article class="card">
+            <div class="card-header">
+              <h3>Indicadores</h3>
+              <span class="pill">Finanzas</span>
+            </div>
+            <div id="report-metrics" class="metrics-grid"></div>
+          </article>
+          <article class="card">
+            <div class="card-header">
+              <h3>Reportes ejecutivos</h3>
+              <span class="pill">Análisis</span>
+            </div>
+            <div id="report-list" class="stack"></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" id="profile">
+        <div class="screen-head">
+          <div>
+            <p class="eyebrow">Mi perfil</p>
+            <h3>Datos, permisos y sesión</h3>
+          </div>
+          <div class="screen-actions">
+            <button class="ghost-btn logout-btn" id="profile-logout-btn" type="button">
+              <span class="btn-icon">⎋</span>
+              <span>Cerrar sesión</span>
+            </button>
+            <button class="primary-btn section-create-btn" data-modal="profile">Editar perfil</button>
+          </div>
+        </div>
+        <div class="grid two">
+          <article class="card">
+            <div id="profile-summary" class="stack"></div>
+          </article>
+          <article class="card">
+            <div class="card-header">
+              <h3>Permisos del usuario</h3>
+              <span class="pill">Acceso</span>
+            </div>
+            <div id="profile-permissions" class="stack"></div>
+          </article>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal-backdrop hidden" id="modal-backdrop">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-header">
+        <div>
+          <p class="eyebrow" id="modal-eyebrow">Crear registro</p>
+          <h3 id="modal-title">Nuevo elemento</h3>
+        </div>
+        <button class="icon-btn" id="modal-close-btn" aria-label="Cerrar modal">×</button>
+      </div>
+      <form id="modal-form" class="form"></form>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+  <script type="module" src="app.js?v=20260515c"></script>
+</body>
+</html>

@@ -1,0 +1,23 @@
+[
+  [
+    "5cc4010b-c267-4067-ab71-4a2abaa8ea8b",
+    {
+      "id": "USR-2",
+      "username": "reservas",
+      "displayName": "Diego Pichardo",
+      "email": "reservas@aerodomingo.com",
+      "phone": "",
+      "department": "Supervisor de reservas",
+      "avatarUrl": "",
+      "roleId": "supervisor_reservas",
+      "roleLabel": "Supervisor de reservas",
+      "permissions": [
+        "dashboard",
+        "reservas",
+        "clientes",
+        "finanzas",
+        "reportes"
+      ]
+    }
+  ]
+]
